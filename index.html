@@ -17,7 +17,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20261128q" />
+  <link rel="stylesheet" href="style.css?v=20261128r" />
 </head>
 <body class="locked">
 
@@ -193,7 +193,12 @@
           <label><span class="mono">Your name</span><input name="name" required /></label>
           <label><span class="mono">Email</span><input type="email" name="email" required /></label>
           <label><span class="mono">What should we build?</span><textarea name="message" rows="4" required></textarea></label>
-          <button type="submit" class="btn btn-primary" data-hover>Send message →</button>
+          <!-- spam trap: real people never fill this hidden field -->
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form-row">
+            <button type="submit" class="btn btn-primary" data-hover>Send message →</button>
+            <p class="form-status mono" id="form-status" role="status" aria-live="polite"></p>
+          </div>
         </form>
       </div>
     </section>
@@ -205,8 +210,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="data.js?v=20261128q"></script>
-  <script src="script.js?v=20261128q"></script>
-  <script src="chatbot.js?v=20261128q"></script>
+  <script src="data.js?v=20261128r"></script>
+  <script src="script.js?v=20261128r"></script>
+  <script src="chatbot.js?v=20261128r"></script>
 </body>
 </html>

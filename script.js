@@ -631,12 +631,43 @@
   }
 
   /* =================== CONTACT =================== */
-  $("#contact-form").addEventListener("submit", (e) => {
+  // Messages are delivered to P.email by FormSubmit (formsubmit.co): free, no server, no account.
+  // The very first message triggers a one-time "activate" email that must be confirmed.
+  const form = $("#contact-form"), status = $("#form-status"), sendBtn = $("button[type=submit]", form);
+  const setStatus = (msg, kind) => { status.innerHTML = msg; status.className = `form-status mono ${kind || ""}`; };
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const f = new FormData(e.target);
-    const subject = encodeURIComponent(`Portfolio enquiry from ${f.get("name")}`);
-    const body = encodeURIComponent(`${f.get("message")}\n\n— ${f.get("name")} (${f.get("email")})`);
-    location.href = `mailto:${P.email}?subject=${subject}&body=${body}`;
+    const f = new FormData(form);
+    if (f.get("_honey")) return;                      // bot filled the trap
+    const name = String(f.get("name")).trim(), email = String(f.get("email")).trim(), message = String(f.get("message")).trim();
+    if (!name || !email || !message) { setStatus("Please fill in all three fields.", "err"); return; }
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending…";
+    setStatus("");
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${P.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name, email, message,
+          _subject: `Portfolio message from ${name}`,
+          _replyto: email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
+      form.reset();
+      setStatus("✓ Message sent! I'll get back to you soon.", "ok");
+    } catch (err) {
+      const mail = `mailto:${P.email}?subject=${encodeURIComponent("Portfolio message from " + name)}&body=${encodeURIComponent(message + "\n\n— " + name + " (" + email + ")")}`;
+      setStatus(`Couldn't send right now. <a href="${mail}">Email me directly</a> at ${P.email}.`, "err");
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send message →";
+    }
   });
 
   /* =================== START =================== */
