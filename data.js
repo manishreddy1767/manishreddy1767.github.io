@@ -87,7 +87,6 @@ const PROFILE = {
     {
       category: "AI Security · GNNs",
       year: "2026",
-      status: "In progress",
       title: "CodeSentinel AI",
       problem: "Security vulnerabilities in C/C++ code hide in program structure and data flow that text-only scanners miss.",
       proof: "A vulnerability-detection and code-review platform trained on PrimeVul that fuses AST, CFG and DFG graphs with GraphCodeBERT embeddings in a Graph Neural Network, adding LLM-assisted review and static analysis for explainable results.",
