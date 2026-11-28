@@ -100,18 +100,19 @@ body::before {
 @media (hover: hover) and (pointer: fine) {
   body, a, button, input, textarea { cursor: none; }
 }
+/* position + scale are driven from JS with transforms only (no layout work) */
 .cursor-dot, .cursor-ring {
   position: fixed; top: 0; left: 0; pointer-events: none; z-index: 10000;
-  border-radius: 50%; transform: translate(-50%, -50%);
-  will-change: transform;
+  border-radius: 50%; will-change: transform; opacity: 0;
+  transition: opacity .3s ease;
 }
 .cursor-dot { width: 6px; height: 6px; background: var(--accent); }
 .cursor-ring {
-  width: 36px; height: 36px; border: 1.5px solid rgba(var(--accent-rgb), .55);
-  transition: width .25s var(--ease), height .25s var(--ease), background .25s, border-color .25s;
+  width: 38px; height: 38px; border: 1.5px solid rgba(var(--accent-rgb), .55);
+  transition: opacity .3s ease, background-color .25s ease, border-color .25s ease;
 }
-.cursor-ring.hover { width: 64px; height: 64px; background: rgba(var(--accent-rgb), .08); border-color: var(--accent); }
-.cursor-ring.down { width: 24px; height: 24px; }
+.cursor-ring.hover { background-color: rgba(var(--accent-rgb), .08); border-color: var(--accent); }
+.cursor-on .cursor-dot, .cursor-on .cursor-ring { opacity: 1; }
 @media (hover: none), (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
 
 /* ================= WELCOME ================= */

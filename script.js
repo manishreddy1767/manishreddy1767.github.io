@@ -203,21 +203,32 @@
   const dot = $("#cursor-dot"), ring = $("#cursor-ring");
   const mouse = { x: innerWidth / 2, y: innerHeight / 2 };
   const ringPos = { ...mouse };
-  addEventListener("mousemove", (e) => {
+  const DOT_R = 3, RING_R = 19;           // half of the CSS sizes
+  let scale = 1, pressed = false, last = performance.now();
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
     mouse.x = e.clientX; mouse.y = e.clientY;
-    dot.style.transform = `translate(${mouse.x}px, ${mouse.y}px) translate(-50%,-50%)`;
-  });
-  addEventListener("mousedown", () => ring.classList.add("down"));
-  addEventListener("mouseup", () => ring.classList.remove("down"));
+    root.classList.add("cursor-on");
+  }, { passive: true });
+  document.addEventListener("mouseleave", () => root.classList.remove("cursor-on"));
+  addEventListener("pointerdown", () => (pressed = true), { passive: true });
+  addEventListener("pointerup", () => (pressed = false), { passive: true });
   document.addEventListener("mouseover", (e) => {
     ring.classList.toggle("hover", !!e.target.closest("a, button, [data-hover], input, textarea, .tab"));
   });
-  (function loopCursor() {
-    ringPos.x += (mouse.x - ringPos.x) * 0.16;
-    ringPos.y += (mouse.y - ringPos.y) * 0.16;
-    ring.style.transform = `translate(${ringPos.x}px, ${ringPos.y}px) translate(-50%,-50%)`;
+  // frame-rate independent easing: same feel at 60Hz, 120Hz or on a slow frame
+  const ease = (rate, dt) => 1 - Math.pow(1 - rate, dt / 16.667);
+  (function loopCursor(now) {
+    const dt = Math.min(64, now - last); last = now;
+    const k = ease(0.35, dt);
+    ringPos.x += (mouse.x - ringPos.x) * k;
+    ringPos.y += (mouse.y - ringPos.y) * k;
+    const target = pressed ? 0.65 : ring.classList.contains("hover") ? 1.7 : 1;
+    scale += (target - scale) * ease(0.22, dt);
+    dot.style.transform = `translate3d(${mouse.x - DOT_R}px, ${mouse.y - DOT_R}px, 0)`;
+    ring.style.transform = `translate3d(${ringPos.x - RING_R}px, ${ringPos.y - RING_R}px, 0) scale(${scale.toFixed(3)})`;
     requestAnimationFrame(loopCursor);
-  })();
+  })(last);
 
   /* =================== WELCOME SCREEN =================== */
   const welcome = $("#welcome");
