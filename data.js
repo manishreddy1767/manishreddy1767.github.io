@@ -172,7 +172,7 @@ const PROFILE = {
   /* 06 — Coding profiles */
   codingProfiles: [
     { platform: "LeetCode",      handle: "manishreddy1767", color: "#ffa116", url: "https://leetcode.com/u/manishreddy1767/" },
-    { platform: "CodeChef",      handle: "START247D",       color: "#c99a6b", url: "https://www.codechef.com/START247D" }, // TODO: this is a contest link — swap for codechef.com/users/<your-username>
+    { platform: "CodeChef",      handle: "manishreddy018",  color: "#c99a6b", url: "https://www.codechef.com/users/manishreddy018" },
     { platform: "GeeksforGeeks", handle: "manishre78ok",    color: "#2f8d46", url: "https://www.geeksforgeeks.org/profile/manishre78ok" },
     { platform: "HackerRank",    handle: "manishreddy1767", color: "#00ea64", url: "https://www.hackerrank.com/profile/manishreddy1767" },
   ],
