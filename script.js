@@ -10,7 +10,7 @@
   let ACCENT, ACCENT2, MUTED, TEXT, TEXT2, CARD;
   function readColors() {
     ACCENT = css("--accent"); ACCENT2 = css("--accent-2"); MUTED = css("--muted");
-    TEXT = css("--text"); TEXT2 = css("--text-2"); CARD = css("--card");
+    TEXT = css("--text") || "#e6edf3"; TEXT2 = css("--text-2") || TEXT; CARD = css("--card") || "#0f141c";
   }
   readColors();
 
