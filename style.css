@@ -263,6 +263,20 @@ main { position: relative; }
 .ach-icon { font-size: 2.4rem; width: 76px; height: 76px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,184,107,.35); background: rgba(255,184,107,.08); }
 @media (max-width: 620px) { .achievement { flex-direction: column; align-items: flex-start; } }
 
+/* ================= CODING PROFILES ================= */
+.profiles-label { font-size: .72rem; color: var(--muted); letter-spacing: .1em; margin: 2.4rem 0 1rem; }
+.profiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.profile { display: flex; align-items: center; gap: .9rem; padding: 1.1rem 1.2rem; border-radius: 14px; border: 1px solid var(--line); background: var(--card); transition: border-color .3s, transform .4s var(--ease), background .3s; min-width: 0; }
+.profile:hover { border-color: var(--pc); transform: translateY(-3px); background: color-mix(in srgb, var(--pc) 8%, var(--card)); }
+.profile-mark { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 10px; font-weight: 500; font-size: .85rem; color: var(--pc); border: 1px solid color-mix(in srgb, var(--pc) 45%, transparent); background: color-mix(in srgb, var(--pc) 12%, transparent); }
+.profile-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.profile-text b { font-weight: 500; }
+.profile-text span { font-size: .72rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-arrow { color: var(--muted); transition: color .3s, transform .3s var(--ease); }
+.profile:hover .profile-arrow { color: var(--pc); transform: translate(2px, -2px); }
+@media (max-width: 960px) { .profiles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .profiles { grid-template-columns: 1fr; } }
+
 /* ================= CERTIFICATIONS ================= */
 .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 .cert { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem; display: flex; flex-direction: column; gap: .7rem; transition: border-color .3s, transform .4s var(--ease); }

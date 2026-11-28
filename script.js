@@ -103,6 +103,14 @@
       </div>
     </article>`).join("");
 
+  $("#profiles").innerHTML = (P.codingProfiles || []).map((c, i) => `
+    <a class="profile reveal" href="${c.url}" target="_blank" rel="noopener" data-hover
+       style="--pc:${c.color};transition-delay:${i * 70}ms">
+      <span class="profile-mark mono">${c.platform.slice(0, 2)}</span>
+      <span class="profile-text"><b>${c.platform}</b><span class="mono">@${c.handle}</span></span>
+      <span class="profile-arrow">↗</span>
+    </a>`).join("");
+
   $("#certs-grid").innerHTML = P.certifications.map((c, i) => `
     <article class="cert reveal" style="transition-delay:${(i % 3) * 80}ms">
       <div class="cert-top mono"><span>${c.issuer}</span><span>${c.date}</span></div>
