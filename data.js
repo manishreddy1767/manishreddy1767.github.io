@@ -156,11 +156,11 @@ const PROFILE = {
     { when: "2022", title: "Secondary Education", org: "Vibgyor International School, Hyderabad", status: "Completed", text: "CGPA 9.50 / 10 — Telangana State Board of Secondary Education." },
   ],
 
-  /* 06 — Achievements (badge: true also shows it as a badge in the hero) */
+  /* 06 — Achievements */
   achievements: [
-    { icon: "🏆", title: "National Finalist", event: "HackIndia National Hackathon", year: "2025", badge: true, badgeText: "National Finalist · HackIndia 2025",
+    { icon: "🏆", title: "National Finalist", event: "HackIndia National Hackathon", year: "2025",
       detail: "Reached the national finals of HackIndia, one of India's largest student hackathons." },
-    { icon: "🥇", title: "Winner — DSA Hackathon", event: "SOLVEX · Think, Solve, Excel", year: "Aug 2026", badge: true, badgeText: "Winner · DSA Hackathon, SOLVEX 2026",
+    { icon: "🥇", title: "Winner — DSA Hackathon", event: "SOLVEX · Think, Solve, Excel", year: "Aug 2026",
       detail: "Won the DSA Hackathon at SOLVEX, organised by the Industry Institute Interaction Cell with IEEE SYSC, IEEE CS, IEEE HKN and the CSE department at Vardhaman College of Engineering (5 August 2026).",
       link: "assets/certificates/solvex-dsa-hackathon-winner.png" },
     { icon: "⚡", title: "Hackathon Participant", event: "Vynedam Talent Hunt 2K26", year: "Jul 2026",

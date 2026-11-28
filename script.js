@@ -7,7 +7,57 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  const ACCENT = css("--accent"), ACCENT2 = css("--accent-2"), MUTED = css("--muted");
+  let ACCENT, ACCENT2, MUTED, TEXT, TEXT2, CARD;
+  function readColors() {
+    ACCENT = css("--accent"); ACCENT2 = css("--accent-2"); MUTED = css("--muted");
+    TEXT = css("--text"); TEXT2 = css("--text-2"); CARD = css("--card");
+  }
+  readColors();
+
+  /* ---------- light / dark theme ---------- */
+  const root = document.documentElement;
+  function setTheme(t, animate) {
+    if (animate) {
+      root.classList.add("theme-anim");
+      clearTimeout(setTheme.tm);
+      setTheme.tm = setTimeout(() => root.classList.remove("theme-anim"), 600);
+    }
+    root.setAttribute("data-theme", t);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = t === "light" ? "#f6f7f9" : "#07090d";
+    readColors();
+  }
+  setTheme(root.getAttribute("data-theme") || "dark");
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".theme-toggle")) return;
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    setTheme(next, true);
+    try { localStorage.setItem("theme", next); } catch (err) {}
+  });
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (err) {}
+    if (!saved) setTheme(e.matches ? "light" : "dark", true);
+  });
+
+  /* ---------- smooth scrolling ---------- */
+  let lenis = null;
+  if (window.Lenis && !reduceMotion) {
+    lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.stop(); // locked until the visitor enters
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  }
+  // anchor links glide (with an offset for the fixed nav)
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute("href");
+    const el = id.length > 1 && document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(el, { offset: -70 });
+    else el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  });
 
   function hexA(hex, a) {
     const n = parseInt(hex.replace("#", ""), 16);
@@ -102,8 +152,6 @@
     </li>`).join("");
 
   const ach = P.achievements || [];
-  $("#hero-badges").innerHTML = ach.filter((a) => a.badge).map((a) =>
-    `<a href="#certs" class="hero-badge mono" data-hover><span class="pulse-dot"></span>${a.icon} ${a.badgeText || `${a.title} · ${a.event} ${a.year}`}</a>`).join("");
   $("#achievements").innerHTML = ach.map((a) => `
     <article class="achievement reveal">
       <div class="ach-icon">${a.icon}</div>
@@ -202,6 +250,16 @@
   })();
 
   // name letters
+  $("#welcome-initials").textContent = P.initials;
+  $("#welcome-year").textContent = new Date().getFullYear();
+  $("#welcome-tag").innerHTML = `${P.headline[0]} <em>${P.headline[1]}</em> ${P.headline[2]}`;
+  $("#welcome-loc").textContent = P.location;
+  const clock = $("#welcome-clock");
+  const tick = () => {
+    try { clock.textContent = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST"; } catch (e) {}
+  };
+  tick(); const clockTimer = setInterval(tick, 15000);
+
   const wn = $("#welcome-name");
   wn.innerHTML = [...P.firstName].map(ch => `<span>${ch}</span>`).join("") + "&nbsp;" +
     [...P.lastName].map(ch => `<span class="last">${ch}</span>`).join("");
@@ -209,13 +267,14 @@
 
   // boot log + loader
   const bootLines = [
-    "> initializing neural_network.py ...",
-    "> loading modules [toolkit, projects, skills]",
-    "> compiling experience ...",
-    `> welcome, visitor <span class="ok">✓ ready</span>`,
+    `$ python portfolio.py --user visitor`,
+    `<span class="ok">✓</span> loaded toolkit · ${P.toolkit.length} capabilities`,
+    `<span class="ok">✓</span> indexed projects · ${P.projects.length} case studies`,
+    `<span class="ok">✓</span> wired skill network · ${P.skillGraph.reduce((n, c) => n + c.skills.length, 0)} nodes`,
+    `<span class="ok">ready.</span> press enter to explore →`,
   ];
   const boot = $("#boot");
-  bootLines.forEach((l, i) => setTimeout(() => { boot.innerHTML += l + "<br>"; }, 200 + i * 520));
+  bootLines.forEach((l, i) => setTimeout(() => { boot.innerHTML += l + "<br>"; }, 500 + i * 420));
 
   // typewriter role
   const roleText = P.roles.join("  ·  ");
@@ -230,7 +289,7 @@
     bar.style.width = eased * 100 + "%";
     pct.textContent = Math.round(eased * 100) + "%";
     if (k < 1) requestAnimationFrame(load);
-    else { enterBtn.classList.add("show"); pct.textContent = "press enter ↵"; }
+    else { enterBtn.classList.add("show"); pct.textContent = "100%"; }
   })(t0);
 
   function enter() {
@@ -241,9 +300,10 @@
       welcome.classList.add("gone");
       document.body.classList.remove("locked");
       window.scrollTo(0, 0);
+      if (lenis) { lenis.scrollTo(0, { immediate: true }); lenis.start(); }
       startSite();
     }, 520);
-    setTimeout(() => welcome.remove(), 1500);
+    setTimeout(() => { welcome.remove(); clearInterval(clockTimer); }, 1500);
   }
   enterBtn.addEventListener("click", enter);
   addEventListener("keydown", (e) => { if (e.key === "Enter") enter(); });
@@ -260,8 +320,10 @@
     hero.addEventListener("mousemove", (e) => { const r = c.getBoundingClientRect(); local.x = e.clientX - r.left; local.y = e.clientY - r.top; });
     hero.addEventListener("mouseleave", () => { local.x = local.y = -9999; });
 
+    let visible = true;
+    new IntersectionObserver(([en]) => (visible = en.isIntersecting)).observe(hero);
     function seed() {
-      const count = Math.round(Math.min(110, (w * h) / 11000));
+      const count = Math.round(Math.min(w < 700 ? 45 : 100, (w * h) / 12000));
       nodes = Array.from({ length: count }, () => {
         // bias toward top-right
         const x = w * (1 - Math.pow(Math.random(), 1.7) * 0.72);
@@ -270,11 +332,14 @@
       });
     }
     seed();
-    addEventListener("resize", () => { ({ ctx, w, h } = fitCanvas(c)); seed(); });
+    let rz;
+    addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { ({ ctx, w, h } = fitCanvas(c)); seed(); }, 150); });
 
     const LINK = 140;
     let t = 0;
     (function draw() {
+      requestAnimationFrame(draw);
+      if (!visible || document.hidden) return;
       t += 0.01;
       ctx.clearRect(0, 0, w, h);
       // physics: drift around origin + cursor attraction
@@ -326,7 +391,6 @@
         ctx.fillStyle = near ? ACCENT : hexA(ACCENT2, 0.85 * f);
         ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fill();
       });
-      requestAnimationFrame(draw);
     })();
   }
 
@@ -532,7 +596,7 @@
         if (n.type !== "skill") {
           ctx.fillStyle = hexA(col, .12); ctx.beginPath(); ctx.arc(n.x, n.y, r + 10 + Math.sin(now / 500) * 2, 0, 7); ctx.fill();
         }
-        ctx.fillStyle = n.type === "skill" ? "#0f141c" : hexA(col, .18);
+        ctx.fillStyle = n.type === "skill" ? CARD : hexA(col, .18);
         ctx.strokeStyle = col; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.fill(); ctx.stroke();
         if (n.type === "cat") {
@@ -540,7 +604,7 @@
           ctx.fillText(n.expanded ? "−" : "+", n.x, n.y + 1);
         }
         ctx.globalAlpha = grow;
-        ctx.fillStyle = n.type === "skill" ? "#c4ccd6" : "#e6edf3";
+        ctx.fillStyle = n.type === "skill" ? TEXT2 : TEXT;
         ctx.font = n.type === "core" ? "600 13px Space Grotesk" : n.type === "cat" ? "500 13px Space Grotesk" : "12px JetBrains Mono";
         ctx.textAlign = "center"; ctx.textBaseline = "top";
         ctx.fillText(n.label, n.x, n.y + r + 8);

@@ -8,6 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#07090d" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="locked">
@@ -15,17 +24,27 @@
   <!-- ============ WELCOME / ENTER SCREEN ============ -->
   <div id="welcome">
     <canvas id="welcome-canvas"></canvas>
+    <div class="welcome-frame"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+    <div class="welcome-top mono">
+      <span class="logo"><span class="accent">&lt;</span><span id="welcome-initials">MR</span><span class="accent">/&gt;</span></span>
+      <span class="right"><span class="clock" id="welcome-clock"></span><button class="theme-toggle" type="button" aria-label="Switch between light and dark theme" data-hover><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></span>
+    </div>
     <div class="welcome-inner">
-      <div class="boot mono" id="boot"></div>
+      <div class="eyebrow mono"><span class="num">00</span>Portfolio · <span id="welcome-year"></span></div>
       <h1 class="welcome-name" id="welcome-name"></h1>
-      <p class="welcome-role mono" id="welcome-role"></p>
-      <div class="loader"><div class="loader-bar" id="loader-bar"></div></div>
-      <div class="loader-pct mono" id="loader-pct">0%</div>
+      <p class="welcome-tag" id="welcome-tag"></p>
+      <div class="term">
+        <div class="term-head"><div class="dots"><i></i><i></i><i></i></div><span class="mono">boot.sh</span></div>
+        <div class="boot mono" id="boot"></div>
+        <div class="term-foot"><div class="loader"><div class="loader-bar" id="loader-bar"></div></div><span class="loader-pct mono" id="loader-pct">0%</span></div>
+      </div>
       <button class="enter-btn" id="enter-btn" data-hover>
         <span>Enter Portfolio</span>
         <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
+      <p class="welcome-hint mono">or press ↵ enter</p>
     </div>
+    <div class="welcome-bottom mono"><span id="welcome-role"></span><span id="welcome-loc"></span></div>
     <div class="curtain curtain-top"></div>
     <div class="curtain curtain-bottom"></div>
   </div>
@@ -44,8 +63,11 @@
       <a href="#career" data-hover>Experience</a>
       <a href="#certs" data-hover>Achievements</a>
       <a href="#about" data-hover>About</a>
-      <a href="#contact" class="nav-cta" data-hover>Contact</a>
     </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme" data-hover><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+      <a href="#contact" class="btn btn-primary nav-cta" data-hover>Contact</a>
+    </div>
   </header>
 
   <!-- side index -->
@@ -58,7 +80,6 @@
       <div class="hero-grid">
         <div class="hero-left">
           <div class="eyebrow mono"><span class="num">01</span><span id="hero-roles"></span></div>
-          <div class="hero-badges" id="hero-badges"></div>
           <h1 class="hero-title" id="hero-title"></h1>
           <p class="hero-bio split-words" id="hero-bio"></p>
           <div class="hero-actions">
@@ -183,6 +204,7 @@
     <p class="mono small">© <span id="year"></span> <span id="footer-name"></span> · Designed &amp; built from scratch</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="data.js"></script>
   <script src="script.js"></script>
 </body>
