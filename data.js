@@ -134,7 +134,8 @@ const PROFILE = {
         "Applied computer vision techniques to real-world data, turning raw images into model-ready datasets.",
         "Understood client-level project management — requirements, timelines, quality reviews and delivery.",
         {
-      role: "Full Stack Development Intern", org: "Thiranex", when: "Jul — Aug 2026", mode: "Remote", status: "Completed",
+      role: "Full Stack Development Intern", org: "Thiranex", when: "13 Jul — 12 Aug 2026", mode: "Remote", status: "Completed",
+      certificate: "assets/certificates/thiranex-internship.pdf", certificateId: "THX-JUL1326-280",
       image: "assets/experience/thiranex.svg", imageAlt: "Illustration of an e-commerce storefront with checkout and a task board",
       points: [
         "Developed e-commerce websites with integrated payment gateways — product catalogue, cart, checkout and order flows.",

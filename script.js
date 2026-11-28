@@ -91,6 +91,7 @@
         <div class="org">${x.org}</div>
         <ul class="exp-points">${x.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
         <div class="chips">${x.stack.map((s) => `<span class="chip">${s}</span>`).join("")}</div>
+        ${x.certificate ? `<a href="${x.certificate}" target="_blank" rel="noopener" class="exp-cert mono" data-hover>✓ Verified certificate${x.certificateId ? ` · ${x.certificateId}` : ""} ↗</a>` : ""}
       </div>
     </article>`).join("");
 

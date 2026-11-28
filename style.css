@@ -301,6 +301,8 @@ main { position: relative; }
 .exp:hover .exp-shot img { transform: scale(1.03); }
 .exp h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; margin: .5rem 0 .1rem; }
 .exp .org { color: var(--accent-2); }
+.exp-cert { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.2rem; font-size: .74rem; color: var(--accent); border: 1px solid rgba(94,242,194,.35); padding: .45rem .9rem; border-radius: 999px; transition: background .3s, border-color .3s; }
+.exp-cert:hover { background: rgba(94,242,194,.1); border-color: var(--accent); }
 .exp.current .tl-status { color: var(--accent); border-color: rgba(94,242,194,.4); }
 .exp-points { list-style: none; margin: 1.1rem 0 1.3rem; display: flex; flex-direction: column; gap: .6rem; }
 .exp-points li { position: relative; padding-left: 1.4rem; color: #c4ccd6; font-size: .95rem; }
