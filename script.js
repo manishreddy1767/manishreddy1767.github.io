@@ -100,7 +100,7 @@
   /* =================== RENDER CONTENT =================== */
   const fullName = `${P.firstName} ${P.lastName}`;
   document.title = `${fullName} — Portfolio`;
-  $("#nav-initials").textContent = P.initials;
+  $$(".logo-name").forEach((el) => (el.textContent = fullName));
   $("#hero-roles").textContent = P.roles.join(" · ");
   $("#hero-title").innerHTML =
     `<span class="name">${P.firstName} <span class="ln">${P.lastName}</span></span>` +
@@ -250,7 +250,6 @@
   })();
 
   // name letters
-  $("#welcome-initials").textContent = P.initials;
   $("#welcome-year").textContent = new Date().getFullYear();
   $("#welcome-tag").innerHTML = `${P.headline[0]} <em>${P.headline[1]}</em> ${P.headline[2]}`;
   $("#welcome-loc").textContent = P.location;
@@ -498,7 +497,7 @@
 
     function build() {
       nodes = []; edges = [];
-      const core = { id: "core", label: `${P.initials} · ${P.roles[0]}`, type: "core", x: w / 2, y: h / 2, vx: 0, vy: 0, r: 34 };
+      const core = { id: "core", label: fullName, type: "core", x: w / 2, y: h / 2, vx: 0, vy: 0, r: 34 };
       nodes.push(core);
       P.skillGraph.forEach((cat, i) => {
         const a = (i / P.skillGraph.length) * Math.PI * 2 - Math.PI / 2;

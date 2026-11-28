@@ -5,7 +5,6 @@ const PROFILE = {
   firstName: "Manish",
   lastName: "Reddy",
   fullName: "Bhooma Manish Reddy",
-  initials: "MR",
   roles: ["AI / ML Engineer", "CS Undergrad", "Full-Stack Builder"],
   headline: ["I build AI that stays", "grounded", "in evidence."], // middle word is the italic accent
   bio: "Third-year Computer Science undergraduate at Vardhaman College of Engineering, building intelligent systems with Retrieval-Augmented Generation, NLP and graph-based deep learning — and looking for an AI/ML internship to ship them on real-world problems.",
