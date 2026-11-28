@@ -267,7 +267,8 @@ main { position: relative; }
 .section-sub { color: var(--muted); margin-top: 1.4rem; max-width: 560px; }
 
 /* word-by-word reveal */
-.split-words .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+/* extra room below/right so descenders (g, y, p) and italic overhangs aren't clipped */
+.split-words .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .12em .28em 0; margin: 0 -.12em -.28em 0; }
 .split-words .w > span { display: inline-block; transform: translateY(110%); opacity: 0; transition: transform .9s var(--ease), opacity .9s var(--ease); transition-delay: calc(var(--i) * 45ms); }
 .split-words.in .w > span { transform: none; opacity: 1; }
 
