@@ -127,7 +127,7 @@ const PROFILE = {
   /* 05 — Internship experience (images live in assets/experience/) */
   experience: [
     {
-      role: "Data Science Intern", org: "AISPRY", when: "Oct 2026 — Jan 2027", mode: "3 months", status: "Current",
+      role: "Data Science Intern", org: "AISPRY", when: "Oct 2026 — Jan 2027", mode: "3 months",
       image: "assets/experience/aispry.svg", imageAlt: "Illustration of an image-annotation tool labelling cars and people",
       points: [
         "Labelled real-world image data to industry standards, learning how annotation quality drives model quality.",
