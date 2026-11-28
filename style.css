@@ -269,6 +269,7 @@ main { position: relative; }
 /* word-by-word reveal */
 /* extra room below/right so descenders (g, y, p) and italic overhangs aren't clipped */
 .split-words .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .12em .28em 0; margin: 0 -.12em -.28em 0; }
+.split-words.done .w { overflow: visible; }   /* after the reveal nothing is clipped */
 .split-words .w > span { display: inline-block; transform: translateY(110%); opacity: 0; transition: transform .9s var(--ease), opacity .9s var(--ease); transition-delay: calc(var(--i) * 45ms); }
 .split-words.in .w > span { transform: none; opacity: 1; }
 

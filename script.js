@@ -34,11 +34,6 @@
     setTheme(next, true);
     try { localStorage.setItem("theme", next); } catch (err) {}
   });
-  matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
-    let saved = null;
-    try { saved = localStorage.getItem("theme"); } catch (err) {}
-    if (!saved) setTheme(e.matches ? "light" : "dark", true);
-  });
 
   /* ---------- smooth scrolling ---------- */
   let lenis = null;
@@ -465,6 +460,11 @@
         if (!en.isIntersecting) return;
         const el = en.target;
         el.classList.add("in");
+        // once the word-reveal has finished, stop clipping so tails (g, y, p) always show in full
+        if (el.classList.contains("split-words")) {
+          const words = el.querySelectorAll(".w").length;
+          setTimeout(() => el.classList.add("done"), 1000 + words * 45);
+        }
         if (el.classList.contains("tool")) {
           const lvl = +el.dataset.level;
           $(".tool-bar i", el).style.width = lvl + "%";
