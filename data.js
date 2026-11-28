@@ -193,6 +193,14 @@ const PROFILE = {
       link: "assets/certificates/cisco-data-science.pdf", linkLabel: "View" },
   ],
 
+  /* Nova chat companion.
+     Leave endpoint empty to answer from this file only.
+     To use Gemini, deploy worker/nova-worker.js on Cloudflare (see README)
+     and paste its URL here — NEVER put the Gemini API key itself in this file. */
+  nova: {
+    endpoint: "",   // e.g. "https://nova.<your-subdomain>.workers.dev"
+  },
+
   /* 07 — About */
   about: [
     "I'm a Computer Science undergraduate in Hyderabad who got hooked on machine learning by a simple question: how do you make a model you can actually trust? That question drives most of what I build — from catching LLM hallucinations claim by claim to finding security flaws hidden in a program's graph structure.",

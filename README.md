@@ -21,9 +21,31 @@ Personal portfolio of **Bhooma Manish Reddy**, AI/ML engineer and Computer Scien
 
 - Light and dark themes. Light is the default, and the site remembers your choice.
 - Smooth scrolling and word-by-word text reveals, with no layout jumps.
+- **Nova**, a chat companion that answers questions about me (optionally powered by Gemini through a secure Worker).
 - A custom cursor and interactive canvases. The animations pause when they're off-screen to save battery.
 - Responsive from phones to wide monitors, and it respects the *reduced motion* setting.
 - No build step and no framework: plain HTML, CSS and JavaScript.
+
+## Nova: the chat companion
+
+The **"NOVA · Ask about Manish"** button in the bottom-right corner opens a chat that answers questions about my projects, skills, internships, achievements and contact details.
+
+- **Without any setup**, it answers from `data.js` right in the browser. It's instant and free, and it can't say anything that isn't in the portfolio.
+- **Optionally, it can use Google Gemini** for more natural answers. The Gemini API key **never** goes into this repo. It lives as a secret inside a free Cloudflare Worker (`worker/nova-worker.js`), which only accepts requests from this site and only answers questions about me.
+
+### Connecting Gemini (free)
+
+1. Get a free API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
+2. Sign up at [dash.cloudflare.com](https://dash.cloudflare.com), then go to **Workers & Pages → Create → Worker**. Name it `nova` and click **Deploy**.
+3. Click **Edit code**, replace everything with the contents of `worker/nova-worker.js`, and click **Deploy**.
+4. Go to **Settings → Variables and Secrets** and add:
+   - `GEMINI_API_KEY`, type **Secret**, set to your Gemini key
+   - `ALLOWED_ORIGIN`, type **Text**, set to `https://manishreddy1767.github.io`
+5. Copy the Worker URL (e.g. `https://nova.<you>.workers.dev`) into `data.js`:
+   ```js
+   nova: { endpoint: "https://nova.<you>.workers.dev" },
+   ```
+6. Commit and push. If Gemini is ever unavailable or over quota, Nova automatically falls back to the built-in answers.
 
 ## Tech
 
@@ -35,6 +57,8 @@ Personal portfolio of **Bhooma Manish Reddy**, AI/ML engineer and Computer Scien
 index.html        page layout and sections
 style.css         themes, layout and animations
 script.js         interactions: welcome screen, canvases, skill graph, reveals, theme toggle
+chatbot.js        Nova chat companion (built-in answers + optional Gemini via the Worker)
+worker/           Cloudflare Worker that keeps the Gemini API key secret
 data.js           ALL content: profile, projects, skills, experience, achievements, links
 assets/
   experience/     internship illustrations (SVG)
