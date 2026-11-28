@@ -12,7 +12,7 @@ const PROFILE = {
   location: "Hyderabad, India",
   email: "manishreddy1767@gmail.com",
   github: "https://github.com/manishreddy1767",  // TODO: confirm username
-  linkedin: "https://www.linkedin.com/",         // TODO: paste your LinkedIn profile URL
+  linkedin: "https://www.linkedin.com/in/manish-reddy-70ab3b34a/",
   resume: "assets/Manish_Reddy_Resume.pdf",      // drop your résumé PDF at this path
 
   stats: [
@@ -134,7 +134,7 @@ const PROFILE = {
 
   /* 06 — Achievements (first one is also shown as a badge in the hero) */
   achievements: [
-    { icon: "🏆", title: "National Finalist", event: "HackIndia National Hackathon", year: "",  // add the year
+    { icon: "🏆", title: "National Finalist", event: "HackIndia National Hackathon", year: "2025",
       detail: "Reached the national finals of HackIndia, one of India's largest student hackathons." },
     { icon: "⚡", title: "Hackathon Participant", event: "Vynedam Talent Hunt 2K26", year: "Jul 2026",
       detail: "Built and pitched in a 36-hour national hackathon (4–5 July 2026) organised by Vynedam Group of Industries with Devnovate and HackWithIndia." },
