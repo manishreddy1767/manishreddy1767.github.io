@@ -314,7 +314,8 @@
   enterBtn.addEventListener("click", enter);
   addEventListener("keydown", (e) => { if (e.key === "Enter") enter(); });
   // ?skip in the URL jumps straight past the welcome screen (handy for testing)
-  if (/[?&]skip\b/.test(location.search)) { enterBtn.classList.add("show"); enter(); }
+  // (also after the contact form returns with ?sent=1)
+  if (/[?&](skip|sent)\b/.test(location.search)) { enterBtn.classList.add("show"); enter(); }
 
   /* =================== HERO NEURAL NETWORK =================== */
   function neuralNet() {
@@ -631,53 +632,22 @@
   }
 
   /* =================== CONTACT =================== */
-  // Messages are delivered to P.email by FormSubmit (formsubmit.co): free, no server, no account.
-  // The very first message triggers a one-time "activate" email that must be confirmed.
+  // The form posts straight to FormSubmit (see index.html), which emails the message
+  // and sends the visitor back with ?sent=1. Here we only add the "sending" state and the thank-you note.
   const form = $("#contact-form"), status = $("#form-status"), sendBtn = $("button[type=submit]", form);
   const setStatus = (msg, kind) => { status.innerHTML = msg; status.className = `form-status mono ${kind || ""}`; };
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const f = new FormData(form);
-    if (f.get("_honey")) return;                      // bot filled the trap
-    const name = String(f.get("name")).trim(), email = String(f.get("email")).trim(), message = String(f.get("message")).trim();
-    if (!name || !email || !message) { setStatus("Please fill in all three fields.", "err"); return; }
-
-    sendBtn.disabled = true;
+  form.addEventListener("submit", (e) => {
+    if (form._honey.value) { e.preventDefault(); return; }   // bot filled the trap
     sendBtn.textContent = "Sending…";
-    setStatus("");
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 20000);   // never hang on "Sending…"
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${P.email}`, {
-        method: "POST",
-        signal: ctrl.signal,
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name, email, message,
-          _subject: `Portfolio message from ${name}`,
-          _replyto: email,
-          _template: "table",
-          _captcha: "false",
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (/activat/i.test(data.message || "")) {
-        setStatus("The form is being set up and isn't receiving messages yet. Please email me directly for now:<br>" +
-          `<a href="mailto:${P.email}">${P.email}</a>`, "err");
-        return;
-      }
-      if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
-      form.reset();
-      setStatus("✓ Message sent! I'll get back to you soon.", "ok");
-    } catch (err) {
-      const mail = `mailto:${P.email}?subject=${encodeURIComponent("Portfolio message from " + name)}&body=${encodeURIComponent(message + "\n\n— " + name + " (" + email + ")")}`;
-      setStatus(`Couldn't send right now. <a href="${mail}">Email me directly</a> at ${P.email}.`, "err");
-    } finally {
-      clearTimeout(timer);
-      sendBtn.disabled = false;
-      sendBtn.textContent = "Send message →";
-    }
+    sendBtn.disabled = true;
   });
+  if (/[?&]sent=1(&|$)/.test(location.search)) {
+    setStatus("✓ Message sent! I'll get back to you soon.", "ok");
+    history.replaceState(null, "", location.pathname + "#contact");
+    setTimeout(() => { const c = $("#contact"); if (c) c.scrollIntoView(); }, 600);
+  }
+  // returning with the browser's Back button: re-enable the button
+  addEventListener("pageshow", () => { sendBtn.disabled = false; sendBtn.textContent = "Send message →"; });
 
   /* =================== START =================== */
   let started = false;
