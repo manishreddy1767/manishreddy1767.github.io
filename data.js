@@ -17,7 +17,7 @@ const PROFILE = {
 
   stats: [
     { value: 9.03, decimals: 2, suffix: "",  label: "CGPA / 10" },
-    { value: 6,    decimals: 0, suffix: "",  label: "Projects Built" },
+    { value: 2,    decimals: 0, suffix: "",  label: "Internships" },
     { value: 4,    decimals: 0, suffix: "",  label: "Certifications" },
   ],
 
@@ -73,16 +73,16 @@ const PROFILE = {
     { name: "SQL · MySQL · PostgreSQL", tag: "Database", level: 78 },
   ],
 
-  /* 03 — Selected Work */
+  /* 03 — Selected Work (ordered by relevance for AI-engineer roles) */
   projects: [
     {
-      category: "LLMs · RAG",
+      category: "LLMs · RAG · Evaluation",
       year: "2026",
       title: "Claim-Aware Adaptive RAG",
       problem: "LLMs hallucinate — they state unsupported facts with full confidence, and standard RAG can't tell which sentences are actually backed by evidence.",
       proof: "An adaptive retrieval pipeline that verifies every generated claim against retrieved documents, flags unsupported statements, and scores responses on factual accuracy, evidence coverage and hallucination detection.",
-      stack: ["Python", "NLP", "LLMs", "RAG", "Vector Search"],
-      link: "https://github.com/manishreddy1767",
+      stack: ["Python", "LLMs", "RAG", "NLP", "Vector Search"],
+      link: "https://github.com/manishreddy1767/claim-aware-adaptive-rag",
     },
     {
       category: "AI Security · GNNs",
@@ -90,44 +90,68 @@ const PROFILE = {
       status: "In progress",
       title: "CodeSentinel AI",
       problem: "Security vulnerabilities in C/C++ code hide in program structure and data flow that text-only scanners miss.",
-      proof: "A hybrid detector trained on PrimeVul that fuses AST, CFG and DFG graphs with GraphCodeBERT embeddings in a Graph Neural Network, plus static analysis for explainable vulnerability classification.",
-      stack: ["PyTorch", "PyTorch Geometric", "GNNs", "GraphCodeBERT"],
-      link: "https://github.com/manishreddy1767",
+      proof: "A vulnerability-detection and code-review platform trained on PrimeVul that fuses AST, CFG and DFG graphs with GraphCodeBERT embeddings in a Graph Neural Network, adding LLM-assisted review and static analysis for explainable results.",
+      stack: ["PyTorch", "PyTorch Geometric", "GNNs", "GraphCodeBERT", "LLMs"],
+      link: "https://github.com/manishreddy1767/codesentinel-ai",
     },
     {
-      category: "Full-Stack · Internship",
+      category: "AI Agents · Local LLM",
       year: "2026",
-      title: "StudyGroup & TaskFlow",
-      problem: "Students and teams need simple places to organise study groups and track tasks together.",
-      proof: "Full-stack apps with authentication, CRUD workflows and responsive UIs, versioned on GitHub and deployed on Vercel during the Thiranex internship.",
-      stack: ["React", "Node.js", "PostgreSQL", "Vercel"],
-      link: "https://github.com/manishreddy1767",
+      title: "SkillPilot AI",
+      problem: "Career tools want your data in the cloud and give generic advice — there's no private assistant that knows your real skills, goals and gaps.",
+      proof: "A Windows desktop agent (v2.1) running a local LLM (Qwen3 via Ollama) with every outside connection blocked: it maps 100+ skills to 22 roles, matches you to saved jobs, tailors résumés without inventing skills, plans goals as an agent, and takes typed or offline voice commands.",
+      stack: ["TypeScript", "Electron", "Ollama", "Local LLM", "AI Agents", "Voice"],
+      link: "https://github.com/manishreddy1767/skillpilot-ai",
     },
     {
-      category: "Full-Stack · Internship",
+      category: "Product · Full-Stack",
       year: "2026",
-      title: "BlogsHere & ThiraMart",
-      problem: "A blogging platform and an e-commerce storefront — two classic products that test end-to-end web skills.",
-      proof: "Built publishing, product and cart flows with authenticated users and responsive layouts using React, Node.js and PostgreSQL.",
-      stack: ["React", "Node.js", "PostgreSQL", "JavaScript"],
-      link: "https://github.com/manishreddy1767",
+      title: "CareNest",
+      problem: "Families caring for aging parents from far away juggle medicines, appointments, caregivers and costs across scattered chats and notes.",
+      proof: "A shared care platform with role-based care circles, confirmed medicine doses with refill and escalation alerts, appointments, caregiver visits, health readings with charts, printable doctor reports and shared expenses — in English, Hindi, Telugu and Tamil, with a large-text Simple view for parents.",
+      stack: ["TypeScript", "Role-based Access", "i18n", "Docker"],
+      link: "https://github.com/manishreddy1767/CareNest",
     },
   ],
 
   /* 04 — Skill Network (click a domain node to expand) */
   skillGraph: [
-    { name: "AI / ML",     skills: ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "RAG", "GNNs"] },
-    { name: "Languages",   skills: ["Python", "Java", "C++", "C", "SQL"] },
+    { name: "AI / ML",     skills: ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "RAG", "GNNs", "Computer Vision", "AI Agents"] },
+    { name: "Languages",   skills: ["Python", "Java", "C++", "C", "SQL", "TypeScript"] },
     { name: "Libraries",   skills: ["PyTorch", "PyG", "scikit-learn", "NumPy", "Pandas", "Matplotlib"] },
-    { name: "Web",         skills: ["HTML", "CSS", "JavaScript", "React", "Node.js"] },
+    { name: "Web",         skills: ["HTML", "CSS", "JavaScript", "React", "Node.js", "Electron"] },
     { name: "Databases",   skills: ["MySQL", "PostgreSQL"] },
-    { name: "Tools",       skills: ["Git", "GitHub", "VS Code", "Jupyter", "Colab", "Vercel"] },
+    { name: "Tools",       skills: ["Git", "GitHub", "VS Code", "Jupyter", "Colab", "Vercel", "Ollama", "Docker"] },
   ],
 
-  /* 05 — Career / Education timeline */
+  /* 05 — Internship experience (images live in assets/experience/) */
+  experience: [
+    {
+      role: "Full Stack Development Intern", org: "Thiranex", when: "Jul — Aug 2026", mode: "Remote",
+      image: "assets/experience/thiranex.svg", imageAlt: "Illustration of an e-commerce storefront with checkout and a task board",
+      points: [
+        "Developed e-commerce websites with integrated payment gateways — product catalogue, cart, checkout and order flows.",
+        "Developed a task management application with authentication and full create, update and delete workflows.",
+        "Developed a responsive personal portfolio website and shipped it through GitHub and Vercel.",
+      ],
+      stack: ["React", "Node.js", "PostgreSQL", "Payment Gateway", "Vercel"],
+    },
+    {
+      role: "AI & Computer Vision Intern", org: "AISPRY", when: "", mode: "",  // TODO: add dates and confirm role title
+      image: "assets/experience/aispry.svg", imageAlt: "Illustration of an image-annotation tool labelling cars and people",
+      points: [
+        "Labelled real-world image data to industry standards, learning how annotation quality drives model quality.",
+        "Explored modern computer vision technologies and how they move from research to production.",
+        "Applied computer vision techniques to real-world data, turning raw images into model-ready datasets.",
+        "Understood client-level project management — requirements, timelines, quality reviews and delivery.",
+      ],
+      stack: ["Computer Vision", "Data Labelling", "Python", "Client Projects"],
+    },
+  ],
+
+  /* 05 — Education timeline */
   timeline: [
     { when: "2024 — 2028", title: "B.Tech, Computer Science & Engineering", org: "Vardhaman College of Engineering, Hyderabad", status: "Current", text: "CGPA 9.03 / 10. Focused on machine learning, NLP and generative AI." },
-    { when: "Jul — Aug 2026", title: "Full Stack Development Intern", org: "Thiranex · Remote", status: "Completed", text: "Built StudyGroup, TaskFlow, BlogsHere and ThiraMart with React, Node.js and PostgreSQL — auth, CRUD and responsive UIs, deployed via GitHub + Vercel." },
     { when: "2022 — 2024", title: "Intermediate (MPC)", org: "Narayana Junior College, Madeenaguda", status: "Completed", text: "Scored 97.2% — Telangana State Board of Intermediate Education." },
     { when: "2022", title: "Secondary Education", org: "Vibgyor International School, Hyderabad", status: "Completed", text: "CGPA 9.50 / 10 — Telangana State Board of Secondary Education." },
   ],
@@ -137,7 +161,10 @@ const PROFILE = {
     { icon: "🏆", title: "National Finalist", event: "HackIndia National Hackathon", year: "2025",
       detail: "Reached the national finals of HackIndia, one of India's largest student hackathons." },
     { icon: "⚡", title: "Hackathon Participant", event: "Vynedam Talent Hunt 2K26", year: "Jul 2026",
-      detail: "Built and pitched in a 36-hour national hackathon (4–5 July 2026) organised by Vynedam Group of Industries with Devnovate and HackWithIndia." },
+      detail: "Competed in a 36-hour national hackathon (4–5 July 2026) organised by Vynedam Group of Industries with Devnovate and HackWithIndia." },
+    { icon: "🚀", title: "Hackathon Participant", event: "HackWithHyderabad 3.0", year: "Oct 2026",
+      detail: "Took part in an 8-hour technology hackathon by Hack With India × Devnovate, held at the Microsoft Office, Hyderabad on 3 October 2026.",
+      link: "assets/certificates/hackwithhyderabad-3.pdf" },
   ],
 
   /* 06 — Coding profiles */
@@ -162,9 +189,6 @@ const PROFILE = {
     { issuer: "Cisco Networking Academy", title: "Data Science Essentials with Python", date: "Jun 2026",
       detail: "Data wrangling, analysis and visualisation fundamentals in Python.",
       link: "assets/certificates/cisco-data-science.pdf", linkLabel: "View" },
-    { issuer: "Thiranex", title: "Full Stack Development Internship", date: "Aug 2026",
-      detail: "Verified certificate of achievement · ID THX-JUL1326-280.",
-      link: "assets/certificates/thiranex-internship.pdf", linkLabel: "View" },
   ],
 
   /* 07 — About */

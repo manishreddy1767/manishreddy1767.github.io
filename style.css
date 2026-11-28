@@ -255,7 +255,7 @@ main { position: relative; }
 .hero-badge:hover { border-color: var(--warn); background: rgba(255,184,107,.14); }
 .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 0 rgba(255,184,107,.6); animation: dotPulse 2s infinite; }
 @keyframes dotPulse { 70% { box-shadow: 0 0 0 8px rgba(255,184,107,0); } 100% { box-shadow: 0 0 0 0 rgba(255,184,107,0); } }
-.achievements { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1.2rem; margin-bottom: 1.2rem; }
+.achievements { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.2rem; margin-bottom: 1.2rem; }
 .achievement { display: flex; gap: 1.6rem; align-items: center; padding: 2rem; border-radius: 16px; border: 1px solid rgba(255,184,107,.35); background: linear-gradient(120deg, rgba(255,184,107,.10), transparent 55%), var(--card); }
 .achievement .cert-top span:first-child { color: var(--warn); }
 .achievement h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600; letter-spacing: -.02em; margin: .3rem 0; }
@@ -289,6 +289,22 @@ main { position: relative; }
 .cert-link { font-size: .75rem; color: var(--accent); align-self: flex-start; }
 @media (max-width: 960px) { .certs { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .certs { grid-template-columns: 1fr; } .cert:first-child { grid-column: auto; } }
+
+/* ================= EXPERIENCE ================= */
+.experience { display: flex; flex-direction: column; gap: 1.6rem; margin-bottom: 1rem; }
+.exp { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.4rem; align-items: center; padding: 1.6rem; border: 1px solid var(--line); border-radius: 18px; background: var(--card); transition: border-color .3s; }
+.exp:hover { border-color: rgba(94,242,194,.35); }
+.exp.flip .exp-shot { order: 2; }
+.exp-shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); box-shadow: 0 24px 60px -30px rgba(0,0,0,.9); }
+.exp-shot img { display: block; width: 100%; height: auto; transition: transform .8s var(--ease); }
+.exp:hover .exp-shot img { transform: scale(1.03); }
+.exp h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; margin: .5rem 0 .1rem; }
+.exp .org { color: var(--accent-2); }
+.exp-points { list-style: none; margin: 1.1rem 0 1.3rem; display: flex; flex-direction: column; gap: .6rem; }
+.exp-points li { position: relative; padding-left: 1.4rem; color: #c4ccd6; font-size: .95rem; }
+.exp-points li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+@media (max-width: 900px) { .exp { grid-template-columns: 1fr; gap: 1.4rem; } .exp.flip .exp-shot { order: 0; } }
+.achievement .cert-link { display: inline-block; margin-top: .6rem; color: var(--warn); }
 
 /* ================= TIMELINE ================= */
 .timeline { list-style: none; position: relative; max-width: 880px; }

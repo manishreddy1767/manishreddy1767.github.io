@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1018"/><stop offset="1" stop-color="#101826"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3d63"/><stop offset="1" stop-color="#55688f"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4252"/><stop offset="1" stop-color="#252b36"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- browser chrome -->
+  <rect x="0" y="0" width="800" height="40" fill="#0d131c"/>
+  <circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="42" cy="20" r="6" fill="#febc2e"/><circle cx="62" cy="20" r="6" fill="#28c840"/>
+  <rect x="210" y="10" width="380" height="20" rx="10" fill="#161e2a"/>
+  <text x="400" y="24" font-size="11" fill="#8b97a6" text-anchor="middle">🔒  labelling studio · project: street-scenes</text>
+
+  <!-- app header -->
+  <text x="24" y="72" font-size="15" font-weight="700" fill="#e6edf3">Annotate</text>
+  <text x="104" y="72" font-size="11" fill="#8b97a6">img_0847.jpg  ·  1920 × 1080</text>
+  <rect x="560" y="56" width="90" height="24" rx="12" fill="#161e2a"/><text x="605" y="72" font-size="10.5" fill="#ffb86b" text-anchor="middle">◐ In review</text>
+  <rect x="660" y="56" width="116" height="24" rx="12" fill="#5ef2c2"/><text x="718" y="72" font-size="11" font-weight="700" fill="#07090d" text-anchor="middle">Submit batch →</text>
+
+  <!-- tool rail -->
+  <rect x="16" y="92" width="44" height="380" rx="10" fill="#0f141c" stroke="#1c2430"/>
+  <rect x="24" y="102" width="28" height="28" rx="6" fill="#163a33"/><rect x="31" y="109" width="14" height="14" fill="none" stroke="#5ef2c2" stroke-width="1.8"/>
+  <path d="M38 144l-7 14h14z" fill="none" stroke="#8b97a6" stroke-width="1.6" transform="translate(0 2)"/>
+  <circle cx="38" cy="184" r="7" fill="none" stroke="#8b97a6" stroke-width="1.6"/>
+  <path d="M31 214l14 0M38 207l0 14" stroke="#8b97a6" stroke-width="1.6"/>
+  <path d="M31 246l7-7 7 7-7 7z" fill="none" stroke="#8b97a6" stroke-width="1.6"/>
+
+  <!-- canvas / image -->
+  <g>
+    <clipPath id="clip"><rect x="72" y="92" width="480" height="340" rx="10"/></clipPath>
+    <g clip-path="url(#clip)">
+      <rect x="72" y="92" width="480" height="340" fill="url(#sky)"/>
+      <!-- buildings -->
+      <rect x="72" y="150" width="70" height="140" fill="#1f2a40"/><rect x="146" y="120" width="56" height="170" fill="#243049"/>
+      <rect x="420" y="135" width="64" height="155" fill="#1f2a40"/><rect x="488" y="165" width="64" height="125" fill="#243049"/>
+      <g fill="#ffd27a" opacity=".55"><rect x="84" y="166" width="8" height="10"/><rect x="104" y="166" width="8" height="10"/><rect x="84" y="190" width="8" height="10"/><rect x="158" y="140" width="8" height="10"/><rect x="178" y="160" width="8" height="10"/><rect x="434" y="152" width="8" height="10"/><rect x="456" y="176" width="8" height="10"/><rect x="500" y="182" width="8" height="10"/></g>
+      <!-- road -->
+      <path d="M72 432 L270 290 L354 290 L552 432 Z" fill="url(#road)"/>
+      <rect x="72" y="286" width="480" height="6" fill="#2d3442"/>
+      <g fill="#e6edf3" opacity=".6"><path d="M309 300h6l2 18h-10z"/><path d="M307 334h10l3 30h-16z"/><path d="M304 384h16l4 48h-24z"/></g>
+      <!-- traffic light -->
+      <rect x="232" y="186" width="4" height="102" fill="#3a4252"/><rect x="224" y="168" width="20" height="44" rx="4" fill="#161b24"/>
+      <circle cx="234" cy="180" r="5" fill="#ff5f57"/><circle cx="234" cy="196" r="5" fill="#3a2a1a"/>
+      <!-- car 1 (front) -->
+      <g transform="translate(150 330)"><rect x="0" y="18" width="128" height="44" rx="10" fill="#7aa2ff"/><path d="M20 18 L36 -6 H92 L110 18 Z" fill="#6189e6"/><rect x="40" y="-1" width="22" height="17" rx="2" fill="#a8c1ff" opacity=".7"/><rect x="66" y="-1" width="24" height="17" rx="2" fill="#a8c1ff" opacity=".7"/><circle cx="28" cy="62" r="13" fill="#11151c"/><circle cx="100" cy="62" r="13" fill="#11151c"/><rect x="4" y="30" width="14" height="7" rx="2" fill="#ffd27a"/></g>
+      <!-- car 2 (back) -->
+      <g transform="translate(362 286)"><rect x="0" y="10" width="72" height="26" rx="6" fill="#c792ea"/><path d="M12 10 L22 -4 H52 L62 10 Z" fill="#a874cc"/><circle cx="16" cy="36" r="7" fill="#11151c"/><circle cx="56" cy="36" r="7" fill="#11151c"/></g>
+      <!-- person -->
+      <g transform="translate(470 300)"><circle cx="12" cy="0" r="9" fill="#ffb86b"/><rect x="2" y="11" width="20" height="38" rx="6" fill="#5ef2c2" opacity=".85"/><rect x="4" y="48" width="7" height="30" rx="3" fill="#1c2430"/><rect x="13" y="48" width="7" height="30" rx="3" fill="#1c2430"/></g>
+    </g>
+    <!-- bounding boxes -->
+    <g fill="none" stroke-width="2">
+      <rect x="146" y="318" width="136" height="90" stroke="#5ef2c2"/>
+      <rect x="358" y="278" width="80" height="52" stroke="#c792ea"/>
+      <rect x="464" y="286" width="36" height="96" stroke="#ffb86b"/>
+      <rect x="220" y="162" width="28" height="54" stroke="#ff6b8a"/>
+      <path d="M72 432 L270 292 L354 292 L552 432" stroke="#7aa2ff" stroke-dasharray="6 5" stroke-width="1.6"/>
+    </g>
+    <g fill="#e6edf3"><circle cx="146" cy="318" r="3.5"/><circle cx="282" cy="318" r="3.5"/><circle cx="146" cy="408" r="3.5"/><circle cx="282" cy="408" r="3.5"/></g>
+    <g font-size="10.5" font-weight="700">
+      <rect x="146" y="302" width="76" height="16" fill="#5ef2c2"/><text x="151" y="314" fill="#07090d">car · 0.96</text>
+      <rect x="358" y="262" width="76" height="16" fill="#c792ea"/><text x="363" y="274" fill="#07090d">car · 0.91</text>
+      <rect x="464" y="270" width="88" height="16" fill="#ffb86b"/><text x="469" y="282" fill="#07090d">person · 0.93</text>
+      <rect x="220" y="146" width="98" height="16" fill="#ff6b8a"/><text x="225" y="158" fill="#07090d">traffic light</text>
+      <rect x="86" y="404" width="44" height="16" fill="#7aa2ff"/><text x="91" y="416" fill="#07090d">road</text>
+    </g>
+    <rect x="72" y="92" width="480" height="340" rx="10" fill="none" stroke="#1c2430"/>
+  </g>
+
+  <!-- bottom strip -->
+  <g font-size="10" fill="#8b97a6">
+    <text x="72" y="456">◀  img_0846</text><text x="312" y="456" text-anchor="middle">847 / 1,500</text><text x="552" y="456" text-anchor="end">img_0848  ▶</text>
+  </g>
+  <rect x="72" y="466" width="480" height="4" rx="2" fill="#1c2430"/><rect x="72" y="466" width="271" height="4" rx="2" fill="#5ef2c2"/>
+
+  <!-- right panel -->
+  <rect x="568" y="92" width="208" height="380" rx="12" fill="#0f141c" stroke="#1c2430"/>
+  <text x="584" y="118" font-size="10" fill="#8b97a6" letter-spacing="1">LABELS</text>
+  <g font-size="12" fill="#e6edf3">
+    <rect x="584" y="130" width="10" height="10" rx="2" fill="#5ef2c2"/><text x="602" y="139">car</text><text x="760" y="139" text-anchor="end" fill="#8b97a6">2</text>
+    <rect x="584" y="154" width="10" height="10" rx="2" fill="#ffb86b"/><text x="602" y="163">person</text><text x="760" y="163" text-anchor="end" fill="#8b97a6">1</text>
+    <rect x="584" y="178" width="10" height="10" rx="2" fill="#ff6b8a"/><text x="602" y="187">traffic light</text><text x="760" y="187" text-anchor="end" fill="#8b97a6">1</text>
+    <rect x="584" y="202" width="10" height="10" rx="2" fill="#7aa2ff"/><text x="602" y="211">road (polygon)</text><text x="760" y="211" text-anchor="end" fill="#8b97a6">1</text>
+  </g>
+  <line x1="584" y1="228" x2="760" y2="228" stroke="#1c2430"/>
+  <text x="584" y="250" font-size="10" fill="#8b97a6" letter-spacing="1">QUALITY CHECKS</text>
+  <g font-size="11" fill="#c4ccd6">
+    <text x="584" y="272"><tspan fill="#5ef2c2">✓</tspan>  Tight boxes</text>
+    <text x="584" y="292"><tspan fill="#5ef2c2">✓</tspan>  No missed objects</text>
+    <text x="584" y="312"><tspan fill="#5ef2c2">✓</tspan>  Class guideline v2</text>
+    <text x="584" y="332"><tspan fill="#ffb86b">!</tspan>  Occlusion flag</text>
+  </g>
+  <line x1="584" y1="348" x2="760" y2="348" stroke="#1c2430"/>
+  <text x="584" y="370" font-size="10" fill="#8b97a6" letter-spacing="1">CLIENT MILESTONE</text>
+  <text x="584" y="392" font-size="12" fill="#e6edf3">Batch 3 · due Fri</text>
+  <rect x="584" y="402" width="176" height="6" rx="3" fill="#1c2430"/><rect x="584" y="402" width="100" height="6" rx="3" fill="#7aa2ff"/>
+  <text x="584" y="426" font-size="10" fill="#8b97a6">Quality-reviewed before delivery</text>
+  <rect x="584" y="438" width="176" height="24" rx="6" fill="#161e2a" stroke="#2a3546"/><text x="672" y="454" font-size="10.5" fill="#c4ccd6" text-anchor="middle">Export · COCO / YOLO</text>
+</svg>

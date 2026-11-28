@@ -82,6 +82,18 @@
       <a class="arrow" href="${p.link}" target="_blank" rel="noopener" aria-label="Open ${p.title}" data-hover>→</a>
     </article>`).join("");
 
+  $("#experience").innerHTML = (P.experience || []).map((x, i) => `
+    <article class="exp reveal ${i % 2 ? "flip" : ""}">
+      <figure class="exp-shot"><img src="${x.image}" alt="${x.imageAlt}" loading="lazy" /></figure>
+      <div class="exp-body">
+        <div class="tl-meta">${x.when ? `<span>${[x.when, x.mode].filter(Boolean).join(" · ")}</span>` : ""}<span class="tl-status">Internship</span></div>
+        <h3>${x.role}</h3>
+        <div class="org">${x.org}</div>
+        <ul class="exp-points">${x.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
+        <div class="chips">${x.stack.map((s) => `<span class="chip">${s}</span>`).join("")}</div>
+      </div>
+    </article>`).join("");
+
   $("#timeline").innerHTML = P.timeline.map(t => `
     <li class="tl reveal ${t.status.toLowerCase() === "current" ? "current" : ""}">
       <div class="tl-meta"><span>${t.when}</span><span class="tl-status">${t.status}</span></div>
@@ -100,6 +112,7 @@
         <div class="cert-top mono"><span>${a.event}</span><span>${a.year}</span></div>
         <h3>${a.title}</h3>
         <p>${a.detail}</p>
+        ${a.link ? `<a href="${a.link}" target="_blank" rel="noopener" class="cert-link mono" data-hover>View certificate ↗</a>` : ""}
       </div>
     </article>`).join("");
 
@@ -235,6 +248,8 @@
   }
   enterBtn.addEventListener("click", enter);
   addEventListener("keydown", (e) => { if (e.key === "Enter") enter(); });
+  // ?skip in the URL jumps straight past the welcome screen (handy for testing)
+  if (/[?&]skip\b/.test(location.search)) { enterBtn.classList.add("show"); enter(); }
 
   /* =================== HERO NEURAL NETWORK =================== */
   function neuralNet() {
