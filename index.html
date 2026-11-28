@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manish Reddy — AI/ML Engineer</title>
+  <meta name="description" content="Portfolio of Bhooma Manish Reddy — AI/ML engineer and CS undergraduate building RAG, NLP and graph-based deep learning systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- ============ WELCOME / ENTER SCREEN ============ -->
+  <div id="welcome">
+    <canvas id="welcome-canvas"></canvas>
+    <div class="welcome-inner">
+      <div class="boot mono" id="boot"></div>
+      <h1 class="welcome-name" id="welcome-name"></h1>
+      <p class="welcome-role mono" id="welcome-role"></p>
+      <div class="loader"><div class="loader-bar" id="loader-bar"></div></div>
+      <div class="loader-pct mono" id="loader-pct">0%</div>
+      <button class="enter-btn" id="enter-btn" data-hover>
+        <span>Enter Portfolio</span>
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="curtain curtain-top"></div>
+    <div class="curtain curtain-bottom"></div>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#home" class="logo mono" data-hover><span class="accent">&lt;</span><span id="nav-initials">MR</span><span class="accent">/&gt;</span></a>
+    <nav>
+      <a href="#toolkit" data-hover>Toolkit</a>
+      <a href="#work" data-hover>Work</a>
+      <a href="#network" data-hover>Skills</a>
+      <a href="#career" data-hover>Career</a>
+      <a href="#certs" data-hover>Achievements</a>
+      <a href="#about" data-hover>About</a>
+      <a href="#contact" class="nav-cta" data-hover>Contact</a>
+    </nav>
+  </header>
+
+  <!-- side index -->
+  <aside class="side-index mono" id="side-index"></aside>
+
+  <main>
+    <!-- ============ 01 HERO ============ -->
+    <section id="home" class="hero" data-index="01" data-label="Home">
+      <canvas id="neural"></canvas>
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="eyebrow mono"><span class="num">01</span><span id="hero-roles"></span></div>
+          <a href="#certs" class="hero-badge mono" id="hero-badge" data-hover></a>
+          <h1 class="hero-title" id="hero-title"></h1>
+          <p class="hero-bio split-words" id="hero-bio"></p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary" data-hover>See the evidence</a>
+            <a href="#" id="hero-github" target="_blank" rel="noopener" class="btn btn-ghost" data-hover>GitHub ↗</a>
+            <a href="#" id="hero-resume" class="btn btn-ghost" data-hover>Résumé</a>
+          </div>
+          <div class="stats" id="stats"></div>
+        </div>
+
+        <div class="hero-right">
+          <div class="code-card reveal">
+            <div class="code-head">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <div class="tabs" id="code-tabs"></div>
+            </div>
+            <pre class="code-body mono"><code id="code-body"></code></pre>
+            <div class="code-foot mono"><span>● Python 3.12</span><span>UTF-8</span><span id="code-lines">Ln 1</span></div>
+          </div>
+          <p class="hint mono">move to weave the network ✦</p>
+        </div>
+      </div>
+      <a href="#toolkit" class="scroll-cue mono" data-hover>scroll to explore <span>↓</span></a>
+    </section>
+
+    <!-- ============ 02 TOOLKIT ============ -->
+    <section id="toolkit" class="section" data-index="02" data-label="Toolkit">
+      <div class="section-head">
+        <div class="eyebrow mono"><span class="num">02</span>Engineering Toolkit</div>
+        <h2 class="section-title split-words">Code, models, and <em>systems.</em></h2>
+        <div class="rule"></div>
+        <p class="section-sub">Each capability assembles from 0% as it enters view — the tools I reach for to take an idea from notebook to production.</p>
+      </div>
+      <div class="toolkit-grid" id="toolkit-grid"></div>
+    </section>
+
+    <!-- ============ 03 WORK ============ -->
+    <section id="work" class="section" data-index="03" data-label="Work">
+      <div class="section-head">
+        <div class="eyebrow mono"><span class="num">03</span>Selected Work</div>
+        <h2 class="section-title split-words">From problem to <em>proof.</em></h2>
+        <div class="rule"></div>
+        <p class="section-sub">Every project starts with a real problem and ends with something measurable.</p>
+      </div>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <!-- ============ 04 SKILL NETWORK ============ -->
+    <section id="network" class="section" data-index="04" data-label="Skills">
+      <div class="section-head">
+        <div class="eyebrow mono"><span class="num">04</span>Skill Network</div>
+        <h2 class="section-title split-words">Everything is <em>connected.</em></h2>
+        <div class="rule"></div>
+        <p class="section-sub mono small">✦ Click nodes to expand · Drag to explore ✦</p>
+      </div>
+      <div class="graph-wrap reveal">
+        <canvas id="skill-graph"></canvas>
+        <div class="graph-legend mono"><span><i class="lg-core"></i>core</span><span><i class="lg-cat"></i>domain</span><span><i class="lg-skill"></i>skill</span></div>
+        <button class="graph-reset mono" id="graph-reset" data-hover>reset ⟲</button>
+      </div>
+    </section>
+
+    <!-- ============ 05 CAREER ============ -->
+    <section id="career" class="section" data-index="05" data-label="Career">
+      <div class="section-head">
+        <div class="eyebrow mono"><span class="num">05</span>Career Signal</div>
+        <h2 class="section-title split-words">A trajectory built to <em>compound.</em></h2>
+        <div class="rule"></div>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- ============ 06 CERTIFICATIONS ============ -->
+    <section id="certs" class="section" data-index="06" data-label="Achievements">
+      <div class="section-head">
+        <div class="eyebrow mono"><span class="num">06</span>Achievements &amp; Credentials</div>
+        <h2 class="section-title split-words">Proof beyond the <em>classroom.</em></h2>
+        <div class="rule"></div>
+        <p class="section-sub">Competitions, courses and programs I've completed alongside my degree.</p>
+      </div>
+      <div class="achievements" id="achievements"></div>
+      <div class="certs" id="certs-grid"></div>
+    </section>
+
+    <!-- ============ 07 ABOUT ============ -->
+    <section id="about" class="section" data-index="07" data-label="About">
+      <div class="section-head">
+        <div class="eyebrow mono"><span class="num">07</span>The Person Behind the Code</div>
+        <h2 class="section-title split-words">I like hard problems with <em>human stakes.</em></h2>
+        <div class="rule"></div>
+      </div>
+      <div class="about" id="about-body"></div>
+    </section>
+
+    <!-- ============ 08 CONTACT ============ -->
+    <section id="contact" class="section" data-index="08" data-label="Contact">
+      <div class="section-head">
+        <div class="eyebrow mono"><span class="num">08</span>Start a Conversation</div>
+        <h2 class="section-title split-words">Bring me the <em>difficult</em> problem.</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-links reveal" id="contact-links"></div>
+        <form class="contact-form reveal" id="contact-form">
+          <label><span class="mono">Your name</span><input name="name" required /></label>
+          <label><span class="mono">Email</span><input type="email" name="email" required /></label>
+          <label><span class="mono">What should we build?</span><textarea name="message" rows="4" required></textarea></label>
+          <button type="submit" class="btn btn-primary" data-hover>Send message →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="eyebrow mono"><span class="num">09</span>Let's build something useful</div>
+    <p class="mono small">© <span id="year"></span> <span id="footer-name"></span> · Designed &amp; built from scratch</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
