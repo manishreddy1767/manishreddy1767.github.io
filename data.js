@@ -157,11 +157,11 @@ const PROFILE = {
 
   /* 06 — Achievements */
   achievements: [
-    { icon: "🏆", title: "National Finalist", event: "HackIndia National Hackathon", year: "2025",
-      detail: "Reached the national finals of HackIndia, one of India's largest student hackathons." },
     { icon: "🥇", title: "Winner — DSA Hackathon", event: "SOLVEX · Think, Solve, Excel", year: "Aug 2026",
       detail: "Won the DSA Hackathon at SOLVEX, organised by the Industry Institute Interaction Cell with IEEE SYSC, IEEE CS, IEEE HKN and the CSE department at Vardhaman College of Engineering (5 August 2026).",
       link: "assets/certificates/solvex-dsa-hackathon-winner.png" },
+    { icon: "🏆", title: "National Finalist", event: "HackIndia National Hackathon", year: "2025",
+      detail: "Reached the national finals of HackIndia, one of India's largest student hackathons." },
     { icon: "⚡", title: "Hackathon Participant", event: "Vynedam Talent Hunt 2K26", year: "Jul 2026",
       detail: "Competed in a 36-hour national hackathon (4–5 July 2026) organised by Vynedam Group of Industries with Devnovate and HackWithIndia." },
     { icon: "🚀", title: "Hackathon Participant", event: "HackWithHyderabad 3.0", year: "Oct 2026",
