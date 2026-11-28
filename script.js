@@ -288,7 +288,8 @@
 
   // typewriter role
   const roleText = P.roles.join("  ·  ");
-  [...roleText].forEach((ch, i) => setTimeout(() => { $("#welcome-role").textContent += ch; }, 1100 + i * 32));
+  const roleEl = $("#welcome-role");
+  [...roleText].forEach((ch, i) => setTimeout(() => { if (roleEl.isConnected) roleEl.textContent += ch; }, 1100 + i * 32));
 
   const bar = $("#loader-bar"), pct = $("#loader-pct");
   const LOAD_MS = reduceMotion ? 200 : 2400;
