@@ -133,7 +133,10 @@ const PROFILE = {
         "Explored modern computer vision technologies and how they move from research to production.",
         "Applied computer vision techniques to real-world data, turning raw images into model-ready datasets.",
         "Understood client-level project management — requirements, timelines, quality reviews and delivery.",
-        {
+      ],
+      stack: ["Data Science", "Computer Vision", "Data Labelling", "Python", "Client Projects"],
+    },
+    {
       role: "Full Stack Development Intern", org: "Thiranex", when: "13 Jul — 12 Aug 2026", mode: "Remote", status: "Completed",
       certificate: "assets/certificates/thiranex-internship.pdf", certificateId: "THX-JUL1326-280",
       image: "assets/experience/thiranex.svg", imageAlt: "Illustration of an e-commerce storefront with checkout and a task board",
@@ -143,9 +146,6 @@ const PROFILE = {
         "Developed a responsive personal portfolio website and shipped it through GitHub and Vercel.",
       ],
       stack: ["React", "Node.js", "PostgreSQL", "Payment Gateway", "Vercel"],
-    },
-  ],
-      stack: ["Data Science", "Computer Vision", "Data Labelling", "Python", "Client Projects"],
     },
   ],
 
