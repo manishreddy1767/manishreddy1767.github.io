@@ -645,9 +645,12 @@
     sendBtn.disabled = true;
     sendBtn.textContent = "Sending…";
     setStatus("");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);   // never hang on "Sending…"
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${P.email}`, {
         method: "POST",
+        signal: ctrl.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name, email, message,
@@ -658,6 +661,11 @@
         }),
       });
       const data = await res.json().catch(() => ({}));
+      if (/activat/i.test(data.message || "")) {
+        setStatus("The form is being set up and isn't receiving messages yet. Please email me directly for now:<br>" +
+          `<a href="mailto:${P.email}">${P.email}</a>`, "err");
+        return;
+      }
       if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
       form.reset();
       setStatus("✓ Message sent! I'll get back to you soon.", "ok");
@@ -665,6 +673,7 @@
       const mail = `mailto:${P.email}?subject=${encodeURIComponent("Portfolio message from " + name)}&body=${encodeURIComponent(message + "\n\n— " + name + " (" + email + ")")}`;
       setStatus(`Couldn't send right now. <a href="${mail}">Email me directly</a> at ${P.email}.`, "err");
     } finally {
+      clearTimeout(timer);
       sendBtn.disabled = false;
       sendBtn.textContent = "Send message →";
     }
