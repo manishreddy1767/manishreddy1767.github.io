@@ -491,15 +491,19 @@ main { position: relative; }
 :root[data-theme="light"] .eyebrow .num { background: rgba(var(--accent-rgb), .08); border-color: rgba(var(--accent-rgb), .25); }
 
 /* ================= NOVA CHAT COMPANION ================= */
-.nova { position: fixed; right: 20px; bottom: 20px; z-index: 9400; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: var(--sans); }
-.nova-launch { display: flex; align-items: center; gap: .75rem; padding: .75rem 1.1rem .75rem .95rem; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: #0d0d14; color: #f3ede5; box-shadow: 0 18px 40px -16px rgba(0,0,0,.55); text-align: left; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
-.nova-launch:hover { transform: translateY(-3px); box-shadow: 0 24px 50px -18px rgba(0,0,0,.6), 0 0 0 1px rgba(var(--accent-rgb), .35); }
+.nova { position: fixed; right: 20px; bottom: 20px; z-index: 9400; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: var(--sans); transition: right .7s var(--ease), bottom .7s var(--ease); }
+/* on the welcome screen, sit inside the frame above the bottom labels */
+body:has(#welcome:not(.gone)) .nova { right: 44px; bottom: 74px; }
+@media (max-width: 640px) { body:has(#welcome:not(.gone)) .nova { right: 24px; bottom: 62px; } }
+/* frosted card that follows the theme, so it sits naturally on the welcome screen and the page */
+.nova-launch { display: flex; align-items: center; gap: .75rem; padding: .75rem 1.1rem .75rem .95rem; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--text); box-shadow: 0 18px 40px -18px var(--shadow); text-align: left; transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .3s; }
+.nova-launch:hover { transform: translateY(-3px); border-color: rgba(var(--accent-rgb), .45); box-shadow: 0 24px 50px -20px var(--shadow), 0 0 0 4px rgba(var(--accent-rgb), .08); }
 .nova-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: novaPulse 2.2s infinite; flex: none; }
 @keyframes novaPulse { 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
 .nova-launch-text { display: flex; flex-direction: column; gap: .15rem; line-height: 1.2; }
 .nova-name { font-size: .8rem; font-weight: 600; letter-spacing: .08em; color: var(--accent); }
-.nova-name em { font-family: var(--mono); font-style: normal; font-size: .56rem; letter-spacing: .06em; color: #0d0d14; background: #f3ede5; padding: .12rem .35rem; border-radius: 4px; margin-left: .35rem; vertical-align: 1px; }
-.nova-sub { font-size: .7rem; color: rgba(243,237,229,.72); }
+.nova-name em { font-family: var(--mono); font-style: normal; font-size: .56rem; letter-spacing: .06em; color: var(--bg); background: var(--text); padding: .12rem .35rem; border-radius: 4px; margin-left: .35rem; vertical-align: 1px; }
+.nova-sub { font-size: .7rem; color: var(--muted); }
 .nova.open .nova-launch { display: none; }
 
 .nova-panel { width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 110px)); display: flex; flex-direction: column; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px -30px var(--shadow), 0 12px 30px -18px rgba(0,0,0,.25); transform-origin: bottom right; animation: novaIn .45s var(--ease); }
