@@ -101,10 +101,8 @@
     </li>`).join("");
 
   const ach = P.achievements || [];
-  if (ach.length) {
-    const a = ach[0];
-    $("#hero-badge").innerHTML = `<span class="pulse-dot"></span>${a.icon} ${a.title} · ${a.event}${a.year ? " " + a.year : ""}`;
-  } else $("#hero-badge").remove();
+  $("#hero-badges").innerHTML = ach.filter((a) => a.badge).map((a) =>
+    `<a href="#certs" class="hero-badge mono" data-hover><span class="pulse-dot"></span>${a.icon} ${a.badgeText || `${a.title} · ${a.event} ${a.year}`}</a>`).join("");
   $("#achievements").innerHTML = ach.map((a) => `
     <article class="achievement reveal">
       <div class="ach-icon">${a.icon}</div>
@@ -226,7 +224,7 @@
   const LOAD_MS = reduceMotion ? 200 : 2400;
   const t0 = performance.now();
   (function load(now) {
-    const k = Math.min(1, (now - t0) / LOAD_MS);
+    const k = Math.max(0, Math.min(1, (now - t0) / LOAD_MS));
     const eased = 1 - Math.pow(1 - k, 3);
     bar.style.width = eased * 100 + "%";
     pct.textContent = Math.round(eased * 100) + "%";
@@ -379,7 +377,7 @@
   function countUp(el, to, dur = 1600, suffix = "", dec = 0) {
     const t0 = performance.now();
     (function f(now) {
-      const k = Math.min(1, (now - t0) / dur), v = (to * (1 - Math.pow(1 - k, 3))).toFixed(dec);
+      const k = Math.max(0, Math.min(1, (now - t0) / dur)), v = (to * (1 - Math.pow(1 - k, 3))).toFixed(dec);
       el.textContent = v + suffix;
       if (k < 1) requestAnimationFrame(f);
     })(t0);
