@@ -357,13 +357,15 @@ main { position: relative; }
 .hero-badge:hover { border-color: var(--warn); background: rgba(var(--warn-rgb),.14); }
 .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 0 rgba(var(--warn-rgb),.6); animation: dotPulse 2s infinite; }
 @keyframes dotPulse { 70% { box-shadow: 0 0 0 8px rgba(var(--warn-rgb),0); } 100% { box-shadow: 0 0 0 0 rgba(var(--warn-rgb),0); } }
-.achievements { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.2rem; margin-bottom: 1.2rem; }
-.achievement { display: flex; gap: 1.6rem; align-items: center; padding: 2rem; border-radius: 16px; border: 1px solid rgba(var(--warn-rgb),.35); background: linear-gradient(120deg, rgba(var(--warn-rgb),.10), transparent 55%), var(--card); }
-.achievement .cert-top span:first-child { color: var(--warn); }
-.achievement h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600; letter-spacing: -.02em; margin: .3rem 0; }
-.achievement p { color: var(--muted); }
-.ach-icon { font-size: 2.4rem; width: 76px; height: 76px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(var(--warn-rgb),.35); background: rgba(var(--warn-rgb),.08); }
-@media (max-width: 620px) { .achievement { flex-direction: column; align-items: flex-start; } }
+/* compact, low-key cards — same weight as the certification cards */
+.achievements { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.achievement { display: flex; gap: 1rem; align-items: flex-start; padding: 1.2rem 1.3rem; border-radius: 12px; border: 1px solid var(--line); background: var(--card); transition: border-color .3s; }
+.achievement:hover { border-color: rgba(var(--accent-rgb), .35); }
+.achievement > div:last-child { flex: 1; min-width: 0; }
+.achievement .cert-top span:first-child { color: var(--accent-2); }
+.achievement h3 { font-size: 1.05rem; font-weight: 500; letter-spacing: -.01em; margin: .25rem 0 .2rem; }
+.achievement p { color: var(--muted); font-size: .86rem; }
+.ach-icon { font-size: 1.1rem; width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
 
 /* ================= CODING PROFILES ================= */
 .profiles-label { font-size: .72rem; color: var(--muted); letter-spacing: .1em; margin: 2.4rem 0 1rem; }
@@ -409,7 +411,7 @@ main { position: relative; }
 .exp-points li { position: relative; padding-left: 1.4rem; color: var(--text-2); font-size: .95rem; }
 .exp-points li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
 @media (max-width: 900px) { .exp { grid-template-columns: 1fr; gap: 1.4rem; } .exp.flip .exp-shot { order: 0; } }
-.achievement .cert-link { display: inline-block; margin-top: .6rem; color: var(--warn); }
+.achievement .cert-link { display: inline-block; margin-top: .5rem; font-size: .72rem; color: var(--accent); }
 
 /* ================= TIMELINE ================= */
 .timeline { list-style: none; position: relative; max-width: 880px; }
