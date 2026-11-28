@@ -489,7 +489,13 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     $$("main section").forEach((s) => secIO.observe(s));
 
-    addEventListener("scroll", () => $(".nav").classList.toggle("scrolled", scrollY > 20), { passive: true });
+    const sideIndex = $("#side-index");
+    const onScroll = () => {
+      $(".nav").classList.toggle("scrolled", scrollY > 20);
+      sideIndex.classList.toggle("show", scrollY > innerHeight * 0.7);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
     // spotlight on project cards
     $$(".project").forEach((card) => card.addEventListener("mousemove", (e) => {
