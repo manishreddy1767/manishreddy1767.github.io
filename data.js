@@ -136,6 +136,8 @@ const PROFILE = {
   achievements: [
     { icon: "🏆", title: "National Finalist", event: "HackIndia National Hackathon", year: "",  // add the year
       detail: "Reached the national finals of HackIndia, one of India's largest student hackathons." },
+    { icon: "⚡", title: "Hackathon Participant", event: "Vynedam Talent Hunt 2K26", year: "Jul 2026",
+      detail: "Built and pitched in a 36-hour national hackathon (4–5 July 2026) organised by Vynedam Group of Industries with Devnovate and HackWithIndia." },
   ],
 
   /* 06 — Certifications (put PDFs in assets/certificates/ to make "view" links work) */
