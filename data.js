@@ -127,7 +127,15 @@ const PROFILE = {
   /* 05 — Internship experience (images live in assets/experience/) */
   experience: [
     {
-      role: "Full Stack Development Intern", org: "Thiranex", when: "Jul — Aug 2026", mode: "Remote",
+      role: "Data Science Intern", org: "AISPRY", when: "Oct 2026 — Jan 2027", mode: "3 months", status: "Current",
+      image: "assets/experience/aispry.svg", imageAlt: "Illustration of an image-annotation tool labelling cars and people",
+      points: [
+        "Labelled real-world image data to industry standards, learning how annotation quality drives model quality.",
+        "Explored modern computer vision technologies and how they move from research to production.",
+        "Applied computer vision techniques to real-world data, turning raw images into model-ready datasets.",
+        "Understood client-level project management — requirements, timelines, quality reviews and delivery.",
+        {
+      role: "Full Stack Development Intern", org: "Thiranex", when: "Jul — Aug 2026", mode: "Remote", status: "Completed",
       image: "assets/experience/thiranex.svg", imageAlt: "Illustration of an e-commerce storefront with checkout and a task board",
       points: [
         "Developed e-commerce websites with integrated payment gateways — product catalogue, cart, checkout and order flows.",
@@ -136,16 +144,8 @@ const PROFILE = {
       ],
       stack: ["React", "Node.js", "PostgreSQL", "Payment Gateway", "Vercel"],
     },
-    {
-      role: "AI & Computer Vision Intern", org: "AISPRY", when: "", mode: "",  // TODO: add dates and confirm role title
-      image: "assets/experience/aispry.svg", imageAlt: "Illustration of an image-annotation tool labelling cars and people",
-      points: [
-        "Labelled real-world image data to industry standards, learning how annotation quality drives model quality.",
-        "Explored modern computer vision technologies and how they move from research to production.",
-        "Applied computer vision techniques to real-world data, turning raw images into model-ready datasets.",
-        "Understood client-level project management — requirements, timelines, quality reviews and delivery.",
-      ],
-      stack: ["Computer Vision", "Data Labelling", "Python", "Client Projects"],
+  ],
+      stack: ["Data Science", "Computer Vision", "Data Labelling", "Python", "Client Projects"],
     },
   ],
 

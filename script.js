@@ -83,10 +83,10 @@
     </article>`).join("");
 
   $("#experience").innerHTML = (P.experience || []).map((x, i) => `
-    <article class="exp reveal ${i % 2 ? "flip" : ""}">
+    <article class="exp reveal ${i % 2 ? "flip" : ""} ${(x.status || "").toLowerCase() === "current" ? "current" : ""}">
       <figure class="exp-shot"><img src="${x.image}" alt="${x.imageAlt}" loading="lazy" /></figure>
       <div class="exp-body">
-        <div class="tl-meta">${x.when ? `<span>${[x.when, x.mode].filter(Boolean).join(" · ")}</span>` : ""}<span class="tl-status">Internship</span></div>
+        <div class="tl-meta">${x.when ? `<span>${[x.when, x.mode].filter(Boolean).join(" · ")}</span>` : ""}<span class="tl-status">${x.status ? x.status + " · " : ""}Internship</span></div>
         <h3>${x.role}</h3>
         <div class="org">${x.org}</div>
         <ul class="exp-points">${x.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
